@@ -12,7 +12,9 @@ export function AddTodo() {
   function handleNewTodo(e: FormEvent) {
     e.preventDefault()
     
-    dispatch(add('Qualquer coisa'))
+    dispatch(add({
+      newTodo,
+    }))
   }
   
   return (

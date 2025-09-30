@@ -1,7 +1,7 @@
-import { useSelector } from 'react-redux'
+import { useAppSelector } from '../store'
 
 export function TodoList() {
-  const todos = useSelector(store => {
+  const todos = useAppSelector(store => {
     return store.todo
   })
 
@@ -9,8 +9,8 @@ export function TodoList() {
   console.log(todos)
   return (
     <ul className="list-disc pl-5">
-      {todos.map(todo => (
-        <li key={todo}>{todo}</li>
+      {todos.map((todo, index) => (
+        <li key={index}>{todo}</li>
       ))}
     </ul>
   )
